@@ -76,7 +76,15 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .kc-ring:after{content:"";position:absolute;left:50%;bottom:-13px;width:9px;height:15px;transform:translateX(-50%);border:3px solid #aebfd0;border-top:0;border-radius:0 0 8px 8px}
 .kc-swing{transform-origin:50% -16px;animation:kcSwing 4.5s ease-in-out infinite alternate}
 @keyframes kcSwing{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
-.kc-card{position:relative;aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1);cursor:pointer;border-radius:22px;box-shadow:0 18px 40px #000b;outline-offset:6px}
+.kc-card{position:relative;aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,1.35,.35,1);cursor:pointer;border-radius:22px;box-shadow:0 18px 40px #000b;outline-offset:6px}
+.kc-card.flipping{animation:kcPop .9s ease}
+@keyframes kcPop{0%{scale:1;translate:0 0}40%{scale:1.07;translate:0 -18px}100%{scale:1;translate:0 0}}
+.kc-face:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#cfeaff80 48%,#cfeaff40 55%,transparent 68%);transform:translateX(-130%);pointer-events:none}
+.kc-card.flipping .kc-face:after{animation:kcShine .9s ease}
+@keyframes kcShine{from{transform:translateX(-130%)}to{transform:translateX(130%)}}
+.kc-swing.kick{animation:kcSwing 4.5s ease-in-out infinite alternate,kcKick .9s ease-out}
+@keyframes kcKick{0%{rotate:0deg}18%{rotate:-7deg}42%{rotate:5deg}68%{rotate:-2.5deg}100%{rotate:0deg}}
+.kc-spark{position:absolute;left:50%;top:44%;width:7px;height:7px;border-radius:50%;background:#7dd3fc;box-shadow:0 0 9px #20bfff;pointer-events:none;z-index:6;opacity:0}
 .kc-card.flipped{transform:rotateY(180deg)}
 .kc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--l);display:flex;flex-direction:column;align-items:center;padding:40px 18px 18px;overflow:hidden}
 .kc-front{background:#fff;color:#05070B}
@@ -171,8 +179,12 @@ const data={title:document.title,text:'Bergabung dengan Orvexis Community — ko
 if(navigator.share){try{await navigator.share(data)}catch(e){}}
 else{const t=SB.textContent;try{await navigator.clipboard.writeText(data.url);SB.textContent='LINK DISALIN ✓'}catch(e){window.prompt('Salin link berikut:',data.url)}setTimeout(()=>SB.textContent=t,2000)}
 };
-const KC=$('#qrCard');
-if(KC){const flip=()=>{const f=KC.classList.toggle('flipped');KC.setAttribute('aria-pressed',f);KC.setAttribute('aria-label',f?'Kartu terbalik menampilkan logo Orvexis. Aktifkan untuk balik ke QR grup.':'Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis.')};KC.addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
+const KC=$('#qrCard'),KSW=document.querySelector('.kc-swing'),KWRAP=document.querySelector('.keychain');
+if(KC){const flip=()=>{const f=KC.classList.toggle('flipped');KC.setAttribute('aria-pressed',f);KC.setAttribute('aria-label',f?'Kartu terbalik menampilkan logo Orvexis. Aktifkan untuk balik ke QR grup.':'Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis.');
+if(!still){KC.classList.remove('flipping');void KC.offsetWidth;KC.classList.add('flipping');setTimeout(()=>KC.classList.remove('flipping'),920);
+if(KSW){KSW.classList.remove('kick');void KSW.offsetWidth;KSW.classList.add('kick');setTimeout(()=>KSW.classList.remove('kick'),920)}
+if(KWRAP&&KWRAP.animate){for(let i=0;i<10;i++){const s=document.createElement('span');s.className='kc-spark';if(i%3)s.style.background='#fff';KWRAP.appendChild(s);const a=i/10*6.283+Math.random()*.6,d=85+Math.random()*75;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(1)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(1)}px)) scale(.15)`,opacity:0}],{duration:600+Math.random()*350,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}}};
+KC.addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
 go();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
