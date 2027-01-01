@@ -33,6 +33,13 @@ article{padding:0 0 32px;margin-bottom:32px;border-bottom:1px solid var(--l)}art
 .n{font-family:'Space Grotesk';color:var(--c)}
 ol{list-style:none;counter-reset:r}ol li{counter-increment:r;display:flex;gap:20px;padding:16px;border-bottom:1px solid var(--l);border-left:3px solid transparent;color:#fff;font-size:1.15rem}ol li:before{content:counter(r,decimal-leading-zero);color:var(--c)}ol li:hover{border-left-color:var(--a);background:var(--mid)}
 .av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--a);font:700 18px 'Space Grotesk';margin-bottom:16px}.role{font-size:13px;color:var(--c)}
+.team-label{font-size:1.05rem;color:var(--c);letter-spacing:.16em;text-transform:uppercase;margin:36px 0 14px}
+.team-list{list-style:none;display:flex;flex-wrap:wrap;gap:12px}
+.team-list li{display:flex;align-items:center;gap:14px;background:#071426b3;border:1px solid var(--l);border-radius:99px;padding:8px 24px 8px 8px;transition:border-color .3s,transform .3s}
+.team-list li:hover{border-color:var(--c);transform:translateY(-3px)}
+.team-list .av{width:44px;height:44px;margin:0;font-size:16px;flex:none}
+.team-list h3{margin:0;font-size:1.05rem}
+.team-list .role{display:block}
 .qr{background:#fff;padding:18px;border-radius:10px;width:min(320px,100%);margin:auto}.qr img{display:block;width:100%;height:auto;aspect-ratio:1/1}
 .logo{background:#000;width:min(300px,100%);border-radius:10px;display:block}
 .js .v{opacity:0;transform:translateY(20px);transition:.7s}.js .v.in{opacity:1;transform:none}
@@ -79,7 +86,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 <section><div class="w"><h2>EXPLORE. LEARN. BUILD.</h2><div class="grid" id="acts"></div></div></section>
 <section id="rules"><div class="w two"><div class="stick"><h2>OUR COMMUNITY RULES</h2><p>Respect the space. Respect each other.</p><p>Rulesnya gampang kok. Kita hanya ingin menciptakan lingkungan komunitas yang nyaman, aman, saling menghargai, dan mendukung perkembangan setiap anggota.</p></div>
 <ol class="v"><li>No jomok.</li><li>No rasis.</li><li>No 18+.</li><li>No toxic berlebihan.</li><li>No send stc desah.</li><li>No sider.</li><li>Harus saling respect.</li><li>Ga boleh banyak nge blame.</li></ol></div></section>
-<section id="team"><div class="w"><h2>THE PEOPLE BEHIND ORVEXIS.</h2><p>Built by people. Powered by passion.</p><div class="grid" id="crew" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div></div></section>
+<section id="team"><div class="w"><h2>THE PEOPLE BEHIND ORVEXIS.</h2><p>Built by people. Powered by passion.</p><h3 class="team-label">Owner &amp; Co-Owner</h3><div class="grid" id="crew" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div><h3 class="team-label">Admin</h3><ul class="team-list" id="admins"></ul></div></section>
 <section id="join"><div class="w two"><div><h2>READY TO BE PART OF US?</h2><p>Mau masuk Orvexis Community?<br>Gampang banget!<br>Masuk lewat tombol di bawah atau scan QR Code WhatsApp untuk bergabung.</p><p>Yuk join, belajar coding & vibe coding bareng, sharing project, dan dapetin teman baru se-frekuensi!</p><p>Sampai ketemu di dalam grup!</p><div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN GRUP</a></div></div>
 <div class="qr"><img src="qr.jpg" alt="QR Code untuk bergabung ke grup WhatsApp Orvexis Community" width="260" height="260" loading="lazy"></div></div></section>
 <section><div class="w two"><div><h2>STAY CONNECTED WITH US.</h2><p>Jangan lupa masuk juga ke saluran WhatsApp kami untuk info lebih lanjut, update project, dan pengumuman penting lainnya!</p></div>
@@ -89,7 +96,8 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 $('#acts').innerHTML=[['Vibe Coding','Belajar membangun sesuatu dengan ide, logika, kreativitas, dan bantuan AI.'],['Web Development','Berbagi pengetahuan tentang HTML, CSS, JavaScript, framework, dan pengembangan website.'],['AI & Technology','Diskusi seputar AI, tools terbaru, perkembangan teknologi, dan inovasi digital.'],['Project Collaboration','Membangun project bersama, bertukar ide, dan berkolaborasi.'],['Sharing & Feedback','Meminta saran, berbagi hasil karya, dan saling membantu menyelesaikan masalah.'],['Networking','Membangun relasi dengan orang-orang yang memiliki ketertarikan serupa.']].map((a,i)=>`<div class="v"><div class="card" style="height:100%"><p class="n">0${i+1}</p><h3>${a[0]}</h3><p>${a[1]}</p></div></div>`).join('');
-$('#crew').innerHTML=[['Xenn','Owner'],['Fall','Owner'],['Pallx','Owner'],['Zen','Co-Owner'],['Difz','Admin'],['Ryuu','Admin'],['Shaqq','Admin']].map(([n,r])=>`<div class="v"><div class="card"><div class="av">${n[0]}</div><h3>${n}</h3><span class="role">${r}</span></div></div>`).join('');
+$('#crew').innerHTML=[['Xenn','Owner'],['Fall','Owner'],['Pallx','Owner'],['Zen','Co-Owner']].map(([n,r])=>`<div class="v"><div class="card"><div class="av">${n[0]}</div><h3>${n}</h3><span class="role">${r}</span></div></div>`).join('');
+$('#admins').innerHTML=[['Difz'],['Ryuu'],['Shaqq']].map(([n])=>`<li class="v"><div class="av">${n[0]}</div><div><h3>${n}</h3><span class="role">Admin</span></div></li>`).join('');
 const m=$('#m'),menu=$('#menu'),set=o=>{menu.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
 m.onclick=()=>set(!menu.classList.contains('open'));menu.onclick=e=>{if(e.target.tagName=='A')set(false)};
 if('IntersectionObserver'in window){document.documentElement.classList.add('js');
