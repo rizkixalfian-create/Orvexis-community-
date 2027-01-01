@@ -1,11 +1,15 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070B">
 <title>ORVEXIS COMMUNITY — Developer & Vibe Coding Community</title>
 <meta name="claude:search" content="Situs resmi Orvexis Community, komunitas coding dan vibe coding di WhatsApp. Berisi profil, aturan, pengurus, QR dan tautan gabung. Tema gelap biru dengan intro animasi kode.">
 <meta name="description" content="Join Orvexis Community, tempat berkumpulnya developer, vibe coder, dan technology enthusiast untuk belajar coding, berbagi project, mengeksplorasi AI, dan berkembang bersama.">
-<meta property="og:title" content="ORVEXIS COMMUNITY — Developer & Vibe Coding Community"><meta property="og:description" content="Code. Create. Connect. Grow."><meta property="og:type" content="website"><meta property="og:image" content="logo.jpg"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="ORVEXIS COMMUNITY — Developer & Vibe Coding Community"><meta property="og:description" content="Code. Create. Connect. Grow."><meta property="og:type" content="website"><meta property="og:image" content="https://orvexis-community.vercel.app/logo.jpg"><meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%2305070B'/><circle cx='16' cy='16' r='9' fill='none' stroke='%23087BFF' stroke-width='5'/></svg>">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"Orvexis Community","url":"https://orvexis-community.vercel.app/","logo":"https://orvexis-community.vercel.app/logo.jpg","description":"Join Orvexis Community, tempat berkumpulnya developer, vibe coder, dan technology enthusiast untuk belajar coding, berbagi project, mengeksplorasi AI, dan berkembang bersama.","foundingDate":"2026","sameAs":["https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2","https://whatsapp.com/channel/0029VbEWeCPC1Fu92Afpvo2L"]}
+</script>
 <style>
 :root{color-scheme:dark;--bg:#05070B;--mid:#071426;--a:#087BFF;--c:#20BFFF;--s:#B8C2D1;--l:#087bff38}
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:116px}
@@ -102,6 +106,10 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .kc-face small{color:var(--c);font-size:12px;margin-top:3px;line-height:1.4}
 .kc-hole{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#05070B;box-shadow:inset 0 2px 4px #000,0 0 0 3px #b8c7d6,0 0 0 5px #0004;z-index:2}
 .kc-swing{position:relative;z-index:2}
+.kc-drag{touch-action:none;will-change:transform;user-select:none;-webkit-user-select:none}
+.kc-card{cursor:grab}
+.kc-card.dragging{cursor:grabbing}
+#copyInviteBtn{font:inherit;cursor:pointer}
 .qr-orbit{position:absolute;left:50%;top:54%;width:0;height:0;z-index:0;pointer-events:none}
 .orb-ringline{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border:1px dashed #20bfff2b;border-radius:50%}
 .orb-chip{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid var(--o,#20BFFF);box-shadow:0 8px 20px #0008;pointer-events:auto}
@@ -116,7 +124,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 #kaset{bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 footer{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 }
-</style></head><body><button id="kaset" aria-label="Putar atau jeda Lagu Anak Teknik" title="Lagu Anak Teknik"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="46" height="30" rx="4" fill="#087BFF"/><rect x="6" y="7" width="36" height="16" rx="8" fill="#05070B"/><g class="reel"><circle cx="15" cy="15" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 10.5v9M10.5 15h9" stroke="#fff"/></g><g class="reel"><circle cx="33" cy="15" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M33 10.5v9M28.5 15h9" stroke="#fff"/></g><path d="M12 31l3-6h18l3 6" fill="#B8C2D1"/></svg></button><audio id="song" src="lagu.mp3" loop preload="auto"></audio><div id="joinBar"><span><b>Orvexis Community</b>Gratis &amp; terbuka buat pemula</span><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">GABUNG</a></div><div id="bg" aria-hidden="true"></div><div id="bar" aria-hidden="true"></div>
+</style></head><body><button id="kaset" aria-label="Putar atau jeda Lagu Anak Teknik" title="Lagu Anak Teknik"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="1" y="1" width="46" height="30" rx="4" fill="#087BFF"/><rect x="6" y="7" width="36" height="16" rx="8" fill="#05070B"/><g class="reel"><circle cx="15" cy="15" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M15 10.5v9M10.5 15h9" stroke="#fff"/></g><g class="reel"><circle cx="33" cy="15" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M33 10.5v9M28.5 15h9" stroke="#fff"/></g><path d="M12 31l3-6h18l3 6" fill="#B8C2D1"/></svg></button><audio id="song" src="lagu.mp3" loop preload="none"></audio><div id="joinBar"><span><b>Orvexis Community</b>Gratis &amp; terbuka buat pemula</span><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">GABUNG</a></div><div id="bg" aria-hidden="true"></div><div id="bar" aria-hidden="true"></div>
 <div id="intro" aria-hidden="true"><div><div id="log"></div><div id="word" class="f"></div><p id="tag">CODE. CREATE. CONNECT. GROW.</p><div id="line"></div><button id="skip">Lewati intro</button></div></div>
 <header><div class="w"><a href="#home" class="f"><b>ORVEXIS.</b></a>
 <button id="m" aria-label="Menu" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
@@ -125,7 +133,7 @@ footer{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 <section class="hero" id="home"><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <p>EST. 2026 / INDONESIA / DEVELOPER COMMUNITY</p>
 <h1><small>WELCOME TO</small>ORVEXIS<br>COMMUNITY.</h1>
-<div class="keychain"><div class="qr-orbit" id="qrOrbit" role="img" aria-label="Aplikasi dan tools yang mendukung komunitas. App Builder: Lovable, Bolt.new, Base44, Replit, v0, Emergent, Google AI Studio, Figma Make, Canva Code. Coding Agent dan Editor: Claude Code, Codex, Grok Build, GitHub Copilot, Devin Desktop, Google Antigravity. AI dan Model: Claude, GPT, Gemini, Grok. Pendukung: Supabase, Firebase, Vercel, Netlify, shadcn, Aceternity UI."></div><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis." title="Ketuk untuk membalik kartu"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk kartu untuk membalik</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk untuk balik ke QR</small></div></div></div></div>
+<div class="keychain"><div class="qr-orbit" id="qrOrbit" role="img" aria-label="Aplikasi dan tools yang mendukung komunitas. App Builder: Lovable, Bolt.new, Base44, Replit, v0, Emergent, Google AI Studio, Figma Make, Canva Code. Coding Agent dan Editor: Claude Code, Codex, Grok Build, GitHub Copilot, Devin Desktop, Google Antigravity. AI dan Model: Claude, GPT, Gemini, Grok. Pendukung: Supabase, Firebase, Vercel, Netlify, shadcn, Aceternity UI."></div><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-drag" id="qrDrag"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis. Seret dan lempar kartunya juga bisa." title="Ketuk untuk membalik — seret &amp; lempar juga bisa"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk / seret kartu ini</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk / seret kartu ini</small></div></div></div></div></div>
 <h3>More than a community. A place to build, learn, connect, and grow together.</h3>
 <p style="max-width:60ch">Tempat berkumpulnya para enthusiast teknologi, developer, dan vibe coder untuk belajar, berbagi ide, membangun project, serta berkembang bersama.</p>
 <div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN WHATSAPP GROUP</a><a class="b g" href="#about">EXPLORE COMMUNITY</a><button class="b g" id="shareBtn" type="button">BAGIKAN</button></div><span class="scroll"></span></div></section>
@@ -148,7 +156,7 @@ footer{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 <details class="faq-item v"><summary>Link grup penuh atau error, bagaimana?</summary><div><p>Tenang, kamu bisa minta link baru ke salah satu admin kami: Difz, Ryuu, Shaqq, atau Lucien. Kamu juga bisa gabung lewat saluran WhatsApp kami untuk update info terbaru.</p></div></details>
 <details class="faq-item v"><summary>Apa saja syaratnya sebelum gabung?</summary><div><p>Baca dulu <a href="#rules" style="color:var(--c)">rules komunitas</a> ya: no jomok, no rasis, no 18+, no toxic berlebihan, tidak boleh sider, dan harus saling respect. Selama itu dipatuhi, kamu bakal diterima dengan hangat.</p></div></details>
 </div></div></section>
-<section id="join"><div class="w two"><div><h2>READY TO BE PART OF US?</h2><p>Mau masuk Orvexis Community?<br>Gampang banget!<br>Masuk lewat tombol di bawah atau scan QR Code WhatsApp untuk bergabung.</p><p>Yuk join, belajar coding & vibe coding bareng, sharing project, dan dapetin teman baru se-frekuensi!</p><p>Sampai ketemu di dalam grup!</p><div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN GRUP</a></div></div>
+<section id="join"><div class="w two"><div><h2>READY TO BE PART OF US?</h2><p>Mau masuk Orvexis Community?<br>Gampang banget!<br>Masuk lewat tombol di bawah atau scan QR Code WhatsApp untuk bergabung.</p><p>Yuk join, belajar coding & vibe coding bareng, sharing project, dan dapetin teman baru se-frekuensi!</p><p>Sampai ketemu di dalam grup!</p><div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN GRUP</a><button class="b g" id="copyInviteBtn" type="button">SALIN LINK GRUP</button><a class="b g" href="qr.jpg" download="orvexis-qr.jpg">UNDUH QR</a></div></div>
 <div class="qr"><img src="qr.jpg" alt="QR Code untuk bergabung ke grup WhatsApp Orvexis Community" width="260" height="260" loading="lazy"></div></div></section>
 <section><div class="w two"><div><h2>STAY CONNECTED WITH US.</h2><p>Jangan lupa masuk juga ke saluran WhatsApp kami untuk info lebih lanjut, update project, dan pengumuman penting lainnya!</p></div>
 <div class="card v"><img class="logo" src="logo.jpg" alt="Logo Orvexis Technologies" width="300" height="300" loading="lazy"><h3 style="margin-top:20px">ORVEXIS TECHNOLOGIES</h3><p>Saluran WhatsApp untuk info, update project, dan pengumuman.</p><div class="r"><a class="b" href="https://whatsapp.com/channel/0029VbEWeCPC1Fu92Afpvo2L" target="_blank" rel="noopener noreferrer">JOIN SALURAN</a></div></div></div></section>
@@ -193,12 +201,15 @@ const data={title:document.title,text:'Bergabung dengan Orvexis Community — ko
 if(navigator.share){try{await navigator.share(data)}catch(e){}}
 else{const t=SB.textContent;try{await navigator.clipboard.writeText(data.url);SB.textContent='LINK DISALIN ✓'}catch(e){window.prompt('Salin link berikut:',data.url)}setTimeout(()=>SB.textContent=t,2000)}
 };
-const KC=$('#qrCard'),KSW=document.querySelector('.kc-swing'),KWRAP=document.querySelector('.keychain');
-if(KC){const flip=()=>{const f=KC.classList.toggle('flipped');KC.setAttribute('aria-pressed',f);KC.setAttribute('aria-label',f?'Kartu terbalik menampilkan logo Orvexis. Aktifkan untuk balik ke QR grup.':'Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis.');
+const CB=$('#copyInviteBtn');
+if(CB)CB.onclick=async()=>{const t=CB.textContent,u='https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2';try{await navigator.clipboard.writeText(u);CB.textContent='LINK DISALIN ✓'}catch(e){window.prompt('Salin link grup berikut:',u)}setTimeout(()=>CB.textContent=t,2000)};
+const KC=$('#qrCard'),KSW=document.querySelector('.kc-swing'),KWRAP=document.querySelector('.keychain'),DG0=$('#qrDrag');
+let suppressFlip=false;
+if(KC){const flip=()=>{if(suppressFlip){suppressFlip=false;return}const f=KC.classList.toggle('flipped');KC.setAttribute('aria-pressed',f);KC.setAttribute('aria-label',f?'Kartu terbalik menampilkan logo Orvexis. Aktifkan untuk balik ke QR grup.':'Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis.');
 if(!still){KC.classList.remove('flipping');void KC.offsetWidth;KC.classList.add('flipping');setTimeout(()=>KC.classList.remove('flipping'),920);
 if(KSW){KSW.classList.remove('kick');void KSW.offsetWidth;KSW.classList.add('kick');setTimeout(()=>KSW.classList.remove('kick'),920)}
 if(KWRAP&&KWRAP.animate){for(let i=0;i<10;i++){const s=document.createElement('span');s.className='kc-spark';if(i%3)s.style.background='#fff';KWRAP.appendChild(s);const a=i/10*6.283+Math.random()*.6,d=85+Math.random()*75;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(1)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(1)}px)) scale(.15)`,opacity:0}],{duration:600+Math.random()*350,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}}};
-KC.addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
+(DG0||KC).addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
 const orbWrap=$('#qrOrbit');
 if(orbWrap){
 const L=n=>`assets/logos/${n}.svg`,F=d=>`https://www.google.com/s2/favicons?domain=${d}&sz=128`;
@@ -216,6 +227,24 @@ const place=()=>{const sc=Math.min(1,Math.max(.6,(innerWidth*.5-54)/245));orbWra
 place();
 if(!still){let paused=false;const KW=document.querySelector('.keychain');KW.addEventListener('mouseenter',()=>paused=true);KW.addEventListener('mouseleave',()=>paused=false);let last=performance.now();const tick=now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(!paused)nodes.forEach(n=>n.a+=n.dir*n.sp*dt);place();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
 addEventListener('resize',place);
+}
+const DG=$('#qrDrag');
+if(DG&&!still){DG.querySelectorAll('img').forEach(im=>im.draggable=false);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let drag=false,moved=false,sx=0,sy=0,lx=0,ly=0,bx=0,by=0,pts=[],pid=null,captured=false;
+DG.addEventListener('pointerdown',e=>{if(e.button!==undefined&&e.button>0)return;try{const m=new DOMMatrixReadOnly(getComputedStyle(DG).transform);bx=m.e;by=m.f}catch(err){bx=0;by=0}try{DG.getAnimations({subtree:false}).forEach(a=>a.cancel())}catch(err){}drag=true;moved=false;sx=lx=e.clientX;sy=ly=e.clientY;pts=[{x:lx,y:ly,t:performance.now()}];KC.classList.add('dragging');pid=e.pointerId;captured=false;DG.style.transform=`translate(${bx}px,${by}px)`;});
+DG.addEventListener('pointermove',e=>{if(!drag)return;lx=e.clientX;ly=e.clientY;pts.push({x:lx,y:ly,t:performance.now()});if(pts.length>6)pts.shift();const dx=clamp(bx+lx-sx,-300,300),dy=clamp(by+ly-sy,-220,320);if(Math.hypot(lx-sx,ly-sy)>8)moved=true;if(moved&&!captured){captured=true;try{DG.setPointerCapture(pid)}catch(err){}}DG.style.transform=`translate(${dx}px,${dy}px) rotate(${clamp(dx*.05,-16,16).toFixed(1)}deg)`});
+const endDrag=e=>{if(!drag)return;drag=false;captured=false;KC.classList.remove('dragging');const dx=clamp(bx+lx-sx,-300,300),dy=clamp(by+ly-sy,-220,320);
+if(!moved){DG.style.transform=(bx||by)?`translate(${bx}px,${by}px)`:'';return}
+if(e.type==='pointerup'){suppressFlip=true;setTimeout(()=>suppressFlip=false,60)}
+const now=performance.now(),ref=pts.find(p=>now-p.t>90)||pts[0];let vx=0,vy=0;if(ref&&now>ref.t){vx=(lx-ref.x)/(now-ref.t)*1000;vy=(ly-ref.y)/(now-ref.t)*1000}
+const ex=clamp(dx+vx*.32,-280,280),ey=clamp(dy+vy*.32,-170,300),er=clamp(vx*.02,-14,14);
+const anim=DG.animate([{transform:`translate(${dx}px,${dy}px) rotate(${clamp(dx*.05,-16,16).toFixed(1)}deg)`},{transform:`translate(${ex}px,${ey}px) rotate(${er.toFixed(1)}deg)`,offset:.42},{transform:`translate(${(-ex*.1).toFixed(1)}px,${(-ey*.06).toFixed(1)}px) rotate(${(-er*.5).toFixed(1)}deg)`,offset:.72},{transform:'translate(0px,0px) rotate(0deg)'}],{duration:950,easing:'cubic-bezier(.25,.8,.35,1)'});
+anim.onfinish=()=>{DG.style.transform=''};
+if(KSW){KSW.classList.remove('kick');void KSW.offsetWidth;KSW.classList.add('kick');setTimeout(()=>KSW.classList.remove('kick'),920)}
+};
+DG.addEventListener('pointerup',endDrag);
+DG.addEventListener('pointercancel',endDrag);
 }
 go();
 </script>
