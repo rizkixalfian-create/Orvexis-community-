@@ -48,7 +48,12 @@ footer{border-top:1px solid var(--l);padding:56px 0 calc(32px + env(safe-area-in
 #intro.run{display:grid}#word{font-size:clamp(1.6rem,7.5vw,5rem);text-shadow:0 0 24px #087bff99;white-space:nowrap}
 #log{font:13px/1.6 monospace;color:var(--c);height:5em;opacity:.6}#tag{opacity:0;transition:.5s;margin-top:12px;font-size:13px}#line{height:2px;background:var(--a);width:0;margin:14px auto 0;transition:width .8s}
 #skip{background:none;border:0;color:var(--s);margin-top:28px;cursor:pointer;padding:10px}
-@media(max-width:780px){#m{display:block}nav#menu{position:absolute;left:0;right:0;top:100%;background:#05070bf7;flex-direction:column;padding:20px;display:none}nav#menu.open{display:flex}.two{grid-template-columns:1fr;gap:32px}.stick{position:static}section{padding:68px 0}}
+@media(max-width:780px){#m{display:block}nav#menu{display:none;position:absolute;right:12px;top:calc(100% + 8px);width:min(270px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;background:#05070bf7;backdrop-filter:blur(16px);border:1px solid var(--l);border-radius:20px;padding:10px;flex-direction:column;gap:2px;box-shadow:0 22px 50px #000d;transform-origin:top right}
+nav#menu.open{display:flex;animation:menuIn .28s cubic-bezier(.3,1.2,.4,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+nav#menu a{padding:11px 14px;border-radius:12px;font-size:15px;border-bottom:0}
+nav#menu a:hover,nav#menu a.on{background:#071426;color:#fff}
+nav#menu a.b{margin-top:8px;text-align:center;width:100%}.two{grid-template-columns:1fr;gap:32px}.stick{position:static}section{padding:68px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .v{opacity:1;transform:none}}
 #bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(logo.jpg) center/min(1000px,125vw) no-repeat;mix-blend-mode:screen;opacity:.3;transition:opacity .8s}#bg.dim{opacity:.11}
 .hero{min-height:92vh;background:radial-gradient(ellipse at 80% 20%,#087bff40,transparent 60%),radial-gradient(ellipse at 0 90%,#20bfff24,transparent 55%)}
@@ -71,7 +76,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .faq-item[open] summary:after{transform:rotate(45deg)}
 .faq-item>div{padding:0 24px 20px}
 #shareBtn{font:inherit;cursor:pointer}
-.keychain{position:relative;width:min(230px,72%);margin:6px auto 30px;text-align:center;perspective:1000px}
+.keychain{position:relative;width:min(230px,72%);margin:58px auto 68px;text-align:center;perspective:1000px}
 .kc-ring{width:56px;height:56px;border-radius:50%;border:6px solid #aebfd0;margin:0 auto -25px;position:relative;z-index:3;background:radial-gradient(circle at 35% 30%,#ffffff45,transparent 60%);box-shadow:0 4px 10px #0009,inset 0 2px 3px #fff9,inset 0 -3px 5px #0007}
 .kc-ring:after{content:"";position:absolute;left:50%;bottom:-13px;width:9px;height:15px;transform:translateX(-50%);border:3px solid #aebfd0;border-top:0;border-radius:0 0 8px 8px}
 .kc-swing{transform-origin:50% -16px;animation:kcSwing 4.5s ease-in-out infinite alternate}
@@ -96,6 +101,13 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .kc-back b{margin-top:16px;font-size:16px;letter-spacing:.06em;line-height:1.4}
 .kc-face small{color:var(--c);font-size:12px;margin-top:3px;line-height:1.4}
 .kc-hole{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#05070B;box-shadow:inset 0 2px 4px #000,0 0 0 3px #b8c7d6,0 0 0 5px #0004;z-index:2}
+.kc-swing{position:relative;z-index:2}
+.qr-orbit{position:absolute;left:50%;top:54%;width:0;height:0;z-index:0;pointer-events:none}
+.orb-ringline{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border:1px dashed #20bfff2b;border-radius:50%}
+.orb-chip{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:#fff;display:grid;place-items:center;border:2px solid var(--o,#20BFFF);box-shadow:0 8px 20px #0008;pointer-events:auto}
+.orb-chip img{width:23px;height:23px;object-fit:contain;pointer-events:none}
+.orb-chip .orb-fb{display:none;width:100%;height:100%;place-items:center;font-size:13px;font-weight:800;color:#fff;border-radius:50%;background:var(--o,#20BFFF)}
+@media(max-width:780px){.keychain{margin:26px auto 34px}.orb-chip{width:34px;height:34px}.orb-chip img{width:19px;height:19px}}
 #joinBar{display:none}
 @media(max-width:780px){
 #joinBar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:31;background:#05070bf2;backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:99px;padding:8px 8px 8px 20px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 28px #000c}
@@ -113,7 +125,7 @@ footer{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 <section class="hero" id="home"><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <p>EST. 2026 / INDONESIA / DEVELOPER COMMUNITY</p>
 <h1><small>WELCOME TO</small>ORVEXIS<br>COMMUNITY.</h1>
-<div class="keychain"><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis." title="Ketuk untuk membalik kartu"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk kartu untuk membalik</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk untuk balik ke QR</small></div></div></div></div>
+<div class="keychain"><div class="qr-orbit" id="qrOrbit" role="img" aria-label="Aplikasi dan tools yang mendukung komunitas. App Builder: Lovable, Bolt.new, Base44, Replit, v0, Emergent, Google AI Studio, Figma Make, Canva Code. Coding Agent dan Editor: Claude Code, Codex, Grok Build, GitHub Copilot, Devin Desktop, Google Antigravity. AI dan Model: Claude, GPT, Gemini, Grok. Pendukung: Supabase, Firebase, Vercel, Netlify, shadcn, Aceternity UI."></div><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis." title="Ketuk untuk membalik kartu"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk kartu untuk membalik</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk untuk balik ke QR</small></div></div></div></div>
 <h3>More than a community. A place to build, learn, connect, and grow together.</h3>
 <p style="max-width:60ch">Tempat berkumpulnya para enthusiast teknologi, developer, dan vibe coder untuk belajar, berbagi ide, membangun project, serta berkembang bersama.</p>
 <div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN WHATSAPP GROUP</a><a class="b g" href="#about">EXPLORE COMMUNITY</a><button class="b g" id="shareBtn" type="button">BAGIKAN</button></div><span class="scroll"></span></div></section>
@@ -149,6 +161,8 @@ $('#crew').innerHTML=[['Xenn','Owner'],['Fall','Owner'],['Pallx','Owner'],['Zen'
 $('#admins').innerHTML=[['Difz'],['Ryuu'],['Shaqq'],['Lucien']].map(([n])=>`<li class="v"><div class="av">${n[0]}</div><div><h3>${n}</h3><span class="role">Admin</span></div></li>`).join('');
 const m=$('#m'),menu=$('#menu'),set=o=>{menu.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
 m.onclick=()=>set(!menu.classList.contains('open'));menu.onclick=e=>{if(e.target.tagName=='A')set(false)};
+document.addEventListener('click',e=>{if(menu.classList.contains('open')&&e.target.closest&&!e.target.closest('#menu')&&!e.target.closest('#m'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);m.focus()}});
 if('IntersectionObserver'in window){document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
 $$('.v').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
@@ -185,6 +199,24 @@ if(!still){KC.classList.remove('flipping');void KC.offsetWidth;KC.classList.add(
 if(KSW){KSW.classList.remove('kick');void KSW.offsetWidth;KSW.classList.add('kick');setTimeout(()=>KSW.classList.remove('kick'),920)}
 if(KWRAP&&KWRAP.animate){for(let i=0;i<10;i++){const s=document.createElement('span');s.className='kc-spark';if(i%3)s.style.background='#fff';KWRAP.appendChild(s);const a=i/10*6.283+Math.random()*.6,d=85+Math.random()*75;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(1)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(1)}px)) scale(.15)`,opacity:0}],{duration:600+Math.random()*350,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}}};
 KC.addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
+const orbWrap=$('#qrOrbit');
+if(orbWrap){
+const L=n=>`assets/logos/${n}.svg`,F=d=>`https://www.google.com/s2/favicons?domain=${d}&sz=128`;
+const ORB=[{r:150,c:'#20BFFF',dir:1,sp:.3,items:[['Claude',L('claude')],['GPT',L('openai')],['Gemini',L('gemini')],['Grok',L('grok')]]},{r:180,c:'#8B5CF6',dir:-1,sp:.26,items:[['Claude Code',L('claudecode')],['Codex',L('codex')],['Grok Build',L('grok')],['GitHub Copilot',L('copilot')],['Devin Desktop',L('devin')],['Google Antigravity',L('antigravity')]]},{r:210,c:'#10B981',dir:1,sp:.22,items:[['Supabase',L('supabase')],['Firebase',L('firebase')],['Vercel',L('vercel')],['Netlify',L('netlify')],['shadcn',L('shadcn')],['Aceternity UI',F('aceternity.com'),'A']]},{r:240,c:'#087BFF',dir:-1,sp:.19,items:[['Lovable',L('lovable')],['Bolt.new',F('bolt.new'),'B'],['Base44',F('base44.com'),'44'],['Replit',L('replit')],['v0',L('v0')],['Emergent',F('emergent.sh'),'E'],['Google AI Studio',L('aistudio')],['Figma Make',L('figma')],['Canva Code',F('canva.com'),'C']]}];
+const nodes=[];
+ORB.forEach((g,gi)=>{
+const ring=document.createElement('div');ring.className='orb-ringline';ring.dataset.r=g.r;orbWrap.appendChild(ring);
+g.items.forEach(([name,src,fb],i)=>{const s=document.createElement('span');s.className='orb-chip';s.setAttribute('aria-hidden','true');s.title=name;s.style.setProperty('--o',g.c);
+const im=document.createElement('img');im.src=src;im.alt='';im.loading='lazy';
+const f=document.createElement('span');f.className='orb-fb';f.textContent=fb||name.charAt(0);
+im.onerror=()=>{im.style.display='none';f.style.display='grid'};
+s.append(im,f);orbWrap.appendChild(s);nodes.push({el:s,r:g.r,a:i/g.items.length*6.283+gi*.7,dir:g.dir,sp:g.sp})});
+});
+const place=()=>{const sc=Math.min(1,Math.max(.6,(innerWidth*.5-54)/245));orbWrap.querySelectorAll('.orb-ringline').forEach(el=>{const r=+el.dataset.r*sc;el.style.width=r*2+'px';el.style.height=r*2*.92+'px'});nodes.forEach(n=>{const rx=n.r*sc,ry=rx*.92;n.el.style.transform=`translate(-50%,-50%) translate(${(Math.cos(n.a)*rx).toFixed(1)}px,${(Math.sin(n.a)*ry).toFixed(1)}px)`})};
+place();
+if(!still){let paused=false;const KW=document.querySelector('.keychain');KW.addEventListener('mouseenter',()=>paused=true);KW.addEventListener('mouseleave',()=>paused=false);let last=performance.now();const tick=now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(!paused)nodes.forEach(n=>n.a+=n.dir*n.sp*dt);place();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+addEventListener('resize',place);
+}
 go();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
