@@ -71,6 +71,23 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .faq-item[open] summary:after{transform:rotate(45deg)}
 .faq-item>div{padding:0 24px 20px}
 #shareBtn{font:inherit;cursor:pointer}
+.keychain{position:relative;width:min(230px,72%);margin:6px auto 30px;text-align:center;perspective:1000px}
+.kc-ring{width:56px;height:56px;border-radius:50%;border:6px solid #aebfd0;margin:0 auto -25px;position:relative;z-index:3;background:radial-gradient(circle at 35% 30%,#ffffff45,transparent 60%);box-shadow:0 4px 10px #0009,inset 0 2px 3px #fff9,inset 0 -3px 5px #0007}
+.kc-ring:after{content:"";position:absolute;left:50%;bottom:-13px;width:9px;height:15px;transform:translateX(-50%);border:3px solid #aebfd0;border-top:0;border-radius:0 0 8px 8px}
+.kc-swing{transform-origin:50% -16px;animation:kcSwing 4.5s ease-in-out infinite alternate}
+@keyframes kcSwing{from{transform:rotate(-3.2deg)}to{transform:rotate(3.2deg)}}
+.kc-card{position:relative;aspect-ratio:3/4.1;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.4,.1,.2,1);cursor:pointer;border-radius:22px;box-shadow:0 18px 40px #000b;outline-offset:6px}
+.kc-card.flipped{transform:rotateY(180deg)}
+.kc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;border:1px solid var(--l);display:flex;flex-direction:column;align-items:center;padding:40px 18px 18px;overflow:hidden}
+.kc-front{background:#fff;color:#05070B}
+.kc-front img{width:100%;height:auto;aspect-ratio:1/1;border-radius:8px}
+.kc-front b{color:#05070B;margin-top:10px;font-size:15px;line-height:1.4}
+.kc-front small{color:#63768c}
+.kc-back{background:radial-gradient(circle at 50% 38%,#087bff38,transparent 65%),#05070B;transform:rotateY(180deg);color:#fff;justify-content:center}
+.kc-back img{width:88%;height:auto;aspect-ratio:1/1;object-fit:contain;border-radius:14px}
+.kc-back b{margin-top:16px;font-size:16px;letter-spacing:.06em;line-height:1.4}
+.kc-face small{color:var(--c);font-size:12px;margin-top:3px;line-height:1.4}
+.kc-hole{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#05070B;box-shadow:inset 0 2px 4px #000,0 0 0 3px #b8c7d6,0 0 0 5px #0004;z-index:2}
 #joinBar{display:none}
 @media(max-width:780px){
 #joinBar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:31;background:#05070bf2;backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:99px;padding:8px 8px 8px 20px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 28px #000c}
@@ -88,7 +105,7 @@ footer{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 <section class="hero" id="home"><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <p>EST. 2026 / INDONESIA / DEVELOPER COMMUNITY</p>
 <h1><small>WELCOME TO</small>ORVEXIS<br>COMMUNITY.</h1>
-<a class="qr" style="display:block;width:min(210px,70%);margin:0 auto 24px;text-align:center" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer"><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b style="color:#05070B">Scan atau ketuk untuk join grup</b></a>
+<div class="keychain"><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis." title="Ketuk untuk membalik kartu"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk kartu untuk membalik</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk untuk balik ke QR</small></div></div></div></div>
 <h3>More than a community. A place to build, learn, connect, and grow together.</h3>
 <p style="max-width:60ch">Tempat berkumpulnya para enthusiast teknologi, developer, dan vibe coder untuk belajar, berbagi ide, membangun project, serta berkembang bersama.</p>
 <div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN WHATSAPP GROUP</a><a class="b g" href="#about">EXPLORE COMMUNITY</a><button class="b g" id="shareBtn" type="button">BAGIKAN</button></div><span class="scroll"></span></div></section>
@@ -154,6 +171,8 @@ const data={title:document.title,text:'Bergabung dengan Orvexis Community — ko
 if(navigator.share){try{await navigator.share(data)}catch(e){}}
 else{const t=SB.textContent;try{await navigator.clipboard.writeText(data.url);SB.textContent='LINK DISALIN ✓'}catch(e){window.prompt('Salin link berikut:',data.url)}setTimeout(()=>SB.textContent=t,2000)}
 };
+const KC=$('#qrCard');
+if(KC){const flip=()=>{const f=KC.classList.toggle('flipped');KC.setAttribute('aria-pressed',f);KC.setAttribute('aria-label',f?'Kartu terbalik menampilkan logo Orvexis. Aktifkan untuk balik ke QR grup.':'Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis.')};KC.addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
 go();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
