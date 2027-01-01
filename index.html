@@ -76,7 +76,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .faq-item[open] summary:after{transform:rotate(45deg)}
 .faq-item>div{padding:0 24px 20px}
 #shareBtn{font:inherit;cursor:pointer}
-.keychain{position:relative;width:min(230px,72%);margin:6px auto 30px;text-align:center;perspective:1000px}
+.keychain{position:relative;width:min(230px,72%);margin:58px auto 68px;text-align:center;perspective:1000px}
 .kc-ring{width:56px;height:56px;border-radius:50%;border:6px solid #aebfd0;margin:0 auto -25px;position:relative;z-index:3;background:radial-gradient(circle at 35% 30%,#ffffff45,transparent 60%);box-shadow:0 4px 10px #0009,inset 0 2px 3px #fff9,inset 0 -3px 5px #0007}
 .kc-ring:after{content:"";position:absolute;left:50%;bottom:-13px;width:9px;height:15px;transform:translateX(-50%);border:3px solid #aebfd0;border-top:0;border-radius:0 0 8px 8px}
 .kc-swing{transform-origin:50% -16px;animation:kcSwing 4.5s ease-in-out infinite alternate}
@@ -101,6 +101,12 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
 .kc-back b{margin-top:16px;font-size:16px;letter-spacing:.06em;line-height:1.4}
 .kc-face small{color:var(--c);font-size:12px;margin-top:3px;line-height:1.4}
 .kc-hole{position:absolute;top:13px;left:50%;transform:translateX(-50%);width:20px;height:20px;border-radius:50%;background:#05070B;box-shadow:inset 0 2px 4px #000,0 0 0 3px #b8c7d6,0 0 0 5px #0004;z-index:2}
+.kc-swing{position:relative;z-index:2}
+.qr-orbit{position:absolute;left:50%;top:54%;width:0;height:0;z-index:0;pointer-events:none}
+.orb-ringline{position:absolute;left:0;top:0;transform:translate(-50%,-50%);border:1px dashed #20bfff2b;border-radius:50%}
+.orb-chip{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:6px;background:#05070bb8;backdrop-filter:blur(6px);border:1px solid var(--l);color:#dbe7f5;font-size:11px;font-weight:600;line-height:1;padding:7px 10px;border-radius:99px;white-space:nowrap;box-shadow:0 6px 18px #0007}
+.orb-chip i{width:7px;height:7px;border-radius:50%;flex:none}
+@media(max-width:780px){.keychain{margin:26px auto 34px}.orb-chip{font-size:10px;padding:6px 8px}}
 #joinBar{display:none}
 @media(max-width:780px){
 #joinBar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:31;background:#05070bf2;backdrop-filter:blur(14px);border:1px solid var(--l);border-radius:99px;padding:8px 8px 8px 20px;align-items:center;justify-content:space-between;gap:12px;box-shadow:0 8px 28px #000c}
@@ -118,7 +124,7 @@ footer{padding-bottom:calc(180px + env(safe-area-inset-bottom,0px))}
 <section class="hero" id="home"><canvas id="fx" aria-hidden="true"></canvas><div class="w">
 <p>EST. 2026 / INDONESIA / DEVELOPER COMMUNITY</p>
 <h1><small>WELCOME TO</small>ORVEXIS<br>COMMUNITY.</h1>
-<div class="keychain"><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis." title="Ketuk untuk membalik kartu"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk kartu untuk membalik</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk untuk balik ke QR</small></div></div></div></div>
+<div class="keychain"><div class="qr-orbit" id="qrOrbit" role="img" aria-label="Aplikasi dan tools yang mendukung komunitas. App Builder: Lovable, Bolt.new, Base44, Replit, v0, Emergent, Google AI Studio, Figma Make, Canva Code. Coding Agent dan Editor: Claude Code, Codex, Grok Build, GitHub Copilot, Devin Desktop, Google Antigravity. AI dan Model: Claude, GPT, Gemini, Grok. Pendukung: Supabase, Firebase, Vercel, Netlify, shadcn, Aceternity UI."></div><div class="kc-ring" aria-hidden="true"></div><div class="kc-swing"><div class="kc-card" id="qrCard" role="button" tabindex="0" aria-pressed="false" aria-label="Kartu QR grup. Aktifkan untuk membalik ke logo Orvexis." title="Ketuk untuk membalik kartu"><div class="kc-face kc-front"><span class="kc-hole" aria-hidden="true"></span><img src="qr.jpg" alt="QR Code grup WhatsApp Orvexis Community" width="260" height="260"><b>Scan untuk join grup</b><small>Ketuk kartu untuk membalik</small></div><div class="kc-face kc-back"><span class="kc-hole" aria-hidden="true"></span><img src="logo.jpg" alt="Logo Orvexis Community" width="300" height="300"><b>ORVEXIS COMMUNITY</b><small>Ketuk untuk balik ke QR</small></div></div></div></div>
 <h3>More than a community. A place to build, learn, connect, and grow together.</h3>
 <p style="max-width:60ch">Tempat berkumpulnya para enthusiast teknologi, developer, dan vibe coder untuk belajar, berbagi ide, membangun project, serta berkembang bersama.</p>
 <div class="r"><a class="b" href="https://chat.whatsapp.com/C841OguTp502adHKXqoflQ?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">JOIN WHATSAPP GROUP</a><a class="b g" href="#about">EXPLORE COMMUNITY</a><button class="b g" id="shareBtn" type="button">BAGIKAN</button></div><span class="scroll"></span></div></section>
@@ -192,6 +198,19 @@ if(!still){KC.classList.remove('flipping');void KC.offsetWidth;KC.classList.add(
 if(KSW){KSW.classList.remove('kick');void KSW.offsetWidth;KSW.classList.add('kick');setTimeout(()=>KSW.classList.remove('kick'),920)}
 if(KWRAP&&KWRAP.animate){for(let i=0;i<10;i++){const s=document.createElement('span');s.className='kc-spark';if(i%3)s.style.background='#fff';KWRAP.appendChild(s);const a=i/10*6.283+Math.random()*.6,d=85+Math.random()*75;s.animate([{transform:'translate(-50%,-50%) scale(1)',opacity:1},{transform:`translate(calc(-50% + ${(Math.cos(a)*d).toFixed(1)}px),calc(-50% + ${(Math.sin(a)*d).toFixed(1)}px)) scale(.15)`,opacity:0}],{duration:600+Math.random()*350,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}}};
 KC.addEventListener('click',flip);KC.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}})}
+const orbWrap=$('#qrOrbit');
+if(orbWrap){
+const ORB=[{r:150,c:'#20BFFF',dir:1,sp:.3,items:['Claude','GPT','Gemini','Grok']},{r:180,c:'#8B5CF6',dir:-1,sp:.26,items:['Claude Code','Codex','Grok Build','GitHub Copilot','Devin Desktop','Google Antigravity']},{r:210,c:'#10B981',dir:1,sp:.22,items:['Supabase','Firebase','Vercel','Netlify','shadcn','Aceternity UI']},{r:240,c:'#087BFF',dir:-1,sp:.19,items:['Lovable','Bolt.new','Base44','Replit','v0','Emergent','Google AI Studio','Figma Make','Canva Code']}];
+const nodes=[];
+ORB.forEach((g,gi)=>{
+const ring=document.createElement('div');ring.className='orb-ringline';ring.dataset.r=g.r;orbWrap.appendChild(ring);
+g.items.forEach((name,i)=>{const s=document.createElement('span');s.className='orb-chip';s.setAttribute('aria-hidden','true');s.innerHTML=`<i style="background:${g.c}"></i>${name}`;orbWrap.appendChild(s);nodes.push({el:s,r:g.r,a:i/g.items.length*6.283+gi*.7,dir:g.dir,sp:g.sp})});
+});
+const place=()=>{const sc=Math.min(1,Math.max(.6,(innerWidth*.5-54)/245));orbWrap.querySelectorAll('.orb-ringline').forEach(el=>{const r=+el.dataset.r*sc;el.style.width=r*2+'px';el.style.height=r*2*.92+'px'});nodes.forEach(n=>{const rx=n.r*sc,ry=rx*.92;n.el.style.transform=`translate(-50%,-50%) translate(${(Math.cos(n.a)*rx).toFixed(1)}px,${(Math.sin(n.a)*ry).toFixed(1)}px)`})};
+place();
+if(!still){let paused=false;const KW=document.querySelector('.keychain');KW.addEventListener('mouseenter',()=>paused=true);KW.addEventListener('mouseleave',()=>paused=false);let last=performance.now();const tick=now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(!paused)nodes.forEach(n=>n.a+=n.dir*n.sp*dt);place();requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+addEventListener('resize',place);
+}
 go();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
