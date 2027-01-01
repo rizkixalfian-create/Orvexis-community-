@@ -48,7 +48,12 @@ footer{border-top:1px solid var(--l);padding:56px 0 calc(32px + env(safe-area-in
 #intro.run{display:grid}#word{font-size:clamp(1.6rem,7.5vw,5rem);text-shadow:0 0 24px #087bff99;white-space:nowrap}
 #log{font:13px/1.6 monospace;color:var(--c);height:5em;opacity:.6}#tag{opacity:0;transition:.5s;margin-top:12px;font-size:13px}#line{height:2px;background:var(--a);width:0;margin:14px auto 0;transition:width .8s}
 #skip{background:none;border:0;color:var(--s);margin-top:28px;cursor:pointer;padding:10px}
-@media(max-width:780px){#m{display:block}nav#menu{position:absolute;left:0;right:0;top:100%;background:#05070bf7;flex-direction:column;padding:20px;display:none}nav#menu.open{display:flex}.two{grid-template-columns:1fr;gap:32px}.stick{position:static}section{padding:68px 0}}
+@media(max-width:780px){#m{display:block}nav#menu{display:none;position:absolute;right:12px;top:calc(100% + 8px);width:min(270px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow-y:auto;background:#05070bf7;backdrop-filter:blur(16px);border:1px solid var(--l);border-radius:20px;padding:10px;flex-direction:column;gap:2px;box-shadow:0 22px 50px #000d;transform-origin:top right}
+nav#menu.open{display:flex;animation:menuIn .28s cubic-bezier(.3,1.2,.4,1)}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px) scale(.96)}to{opacity:1;transform:none}}
+nav#menu a{padding:11px 14px;border-radius:12px;font-size:15px;border-bottom:0}
+nav#menu a:hover,nav#menu a.on{background:#071426;color:#fff}
+nav#menu a.b{margin-top:8px;text-align:center;width:100%}.two{grid-template-columns:1fr;gap:32px}.stick{position:static}section{padding:68px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .v{opacity:1;transform:none}}
 #bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(logo.jpg) center/min(1000px,125vw) no-repeat;mix-blend-mode:screen;opacity:.3;transition:opacity .8s}#bg.dim{opacity:.11}
 .hero{min-height:92vh;background:radial-gradient(ellipse at 80% 20%,#087bff40,transparent 60%),radial-gradient(ellipse at 0 90%,#20bfff24,transparent 55%)}
@@ -149,6 +154,8 @@ $('#crew').innerHTML=[['Xenn','Owner'],['Fall','Owner'],['Pallx','Owner'],['Zen'
 $('#admins').innerHTML=[['Difz'],['Ryuu'],['Shaqq'],['Lucien']].map(([n])=>`<li class="v"><div class="av">${n[0]}</div><div><h3>${n}</h3><span class="role">Admin</span></div></li>`).join('');
 const m=$('#m'),menu=$('#menu'),set=o=>{menu.classList.toggle('open',o);m.setAttribute('aria-expanded',o)};
 m.onclick=()=>set(!menu.classList.contains('open'));menu.onclick=e=>{if(e.target.tagName=='A')set(false)};
+document.addEventListener('click',e=>{if(menu.classList.contains('open')&&e.target.closest&&!e.target.closest('#menu')&&!e.target.closest('#m'))set(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){set(false);m.focus()}});
 if('IntersectionObserver'in window){document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
 $$('.v').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
